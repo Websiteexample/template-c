@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Place Name] — Base Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+--paper:#FBF6EA;
+--paper-deep:#F3EBD6;
+--ink:#2A2418;
+--ink-soft:rgba(42,36,24,0.66);
+--ink-faint:rgba(42,36,24,0.42);
+--honey:#E0A526;
+--honey-deep:#B8791A;
+--mustard:#C98A1E;
+--olive:#6E6B3F;
+--line:rgba(42,36,24,0.15);
+--f-display:'Yeseva One',Georgia,serif;
+--f-body:'Karla',system-ui,sans-serif;
+--ease:cubic-bezier(0.22,1,0.36,1);
+}
+html{scroll-behavior:smooth;}
+body{
+font-family:var(--f-body);
+background:var(--paper);
+color:var(--ink);
+-webkit-font-smoothing:antialiased;
+overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--honey);color:var(--ink);}
+
+#template-badge{
+position:fixed;bottom:18px;right:18px;z-index:999;
+background:var(--ink);color:var(--paper);
+font-family:var(--f-body);font-size:10.5px;letter-spacing:.02em;
+padding:12px 16px;line-height:1.55;max-width:230px;
+box-shadow:0 10px 28px rgba(0,0,0,0.25);
+}
+#template-badge b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;color:var(--honey);}
+#template-badge button{
+margin-top:8px;background:none;border:1px solid rgba(251,246,234,0.3);color:var(--paper);
+font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;cursor:pointer;
+}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- masthead nav (newspaper-style, no sticky blur) ---------- */
+header{
+padding:26px 5vw 20px;display:flex;align-items:center;justify-content:space-between;
+border-bottom:3px solid var(--ink);
+}
+.wordmark{font-family:var(--f-display);font-size:1.6rem;color:var(--ink);}
+nav ul{list-style:none;display:flex;gap:30px;}
+nav a{font-size:12px;letter-spacing:.06em;color:var(--ink-soft);font-weight:500;transition:color .3s;}
+nav a:hover{color:var(--honey-deep);}
+.nav-date{font-size:11px;color:var(--ink-faint);letter-spacing:.08em;}
+
+/* ---------- hero: oversized sun behind editorial headline ---------- */
+#hero{
+position:relative;padding:80px 5vw 100px;overflow:hidden;
+}
+.sun{
+position:absolute;top:-220px;right:-160px;width:560px;height:560px;border-radius:50%;
+background:radial-gradient(circle at 35% 35%, var(--honey) 0%, var(--mustard) 55%, transparent 78%);
+opacity:0.55;filter:blur(2px);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:2fr 1fr;gap:60px;align-items:end;}
+.hero-kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--honey-deep);font-weight:600;}
+.hero-title{
+font-family:var(--f-display);font-size:clamp(3rem,8vw,6.4rem);line-height:0.94;
+margin-top:14px;color:var(--ink);
+}
+.hero-side{border-left:2px solid var(--ink);padding-left:28px;}
+.hero-side p{font-size:.95rem;font-weight:400;color:var(--ink-soft);line-height:1.75;}
+.hero-side .btn{margin-top:22px;}
+.btn{
+display:inline-block;padding:13px 28px;font-size:12px;letter-spacing:.08em;
+border:2px solid var(--ink);cursor:pointer;transition:all .3s var(--ease);font-weight:600;
+}
+.btn.solid{background:var(--ink);color:var(--paper);}
+.btn.solid:hover{background:var(--honey-deep);border-color:var(--honey-deep);}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);}
+
+/* ---------- section shell ---------- */
+.sec{padding:clamp(70px,9vw,120px) 5vw;border-bottom:1px solid var(--line);}
+.sec-wide{max-width:1180px;margin:0 auto;}
+.sec-narrow{max-width:660px;margin:0 auto;}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--honey-deep);font-weight:600;}
+.sec-title{font-family:var(--f-display);font-size:clamp(1.9rem,3.4vw,2.8rem);margin-top:12px;color:var(--ink);}
+
+/* ---------- I. editorial statement w/ drop cap ---------- */
+#statement{background:var(--paper);}
+.statement-col{max-width:720px;font-size:1.15rem;line-height:1.9;color:var(--ink-soft);font-weight:400;}
+.statement-col::first-letter{
+font-family:var(--f-display);font-size:4.2rem;float:left;line-height:0.8;
+padding:8px 10px 0 0;color:var(--honey-deep);
+}
+
+/* ---------- II. today's board — chalkboard-style specials, not label rows ---------- */
+#board{background:var(--ink);color:var(--paper);}
+#board .kicker{color:var(--honey);}
+#board .sec-title{color:var(--paper);}
+.board-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;margin-top:44px;}
+.board-item{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px dashed rgba(251,246,234,0.25);}
+.board-item .name{font-family:var(--f-body);font-weight:600;font-size:1rem;}
+.board-item .name small{display:block;font-weight:300;font-size:.82rem;color:rgba(251,246,234,0.55);margin-top:4px;}
+.board-item .price{font-family:var(--f-display);color:var(--honey);font-size:1.05rem;white-space:nowrap;}
+
+/* ---------- III. photo strip (static row, not carousel-fake) ---------- */
+#strip{background:var(--paper);padding-bottom:0;}
+.strip-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;}
+.strip-cell{aspect-ratio:5/6;background:linear-gradient(150deg,var(--mustard),var(--honey-deep));position:relative;}
+.strip-cell:nth-child(2){background:linear-gradient(150deg,var(--olive),#4A472A);}
+.strip-cell:nth-child(3){background:linear-gradient(150deg,var(--honey),var(--mustard));}
+.strip-cell span{position:absolute;bottom:14px;left:14px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(251,246,234,0.9);font-weight:600;}
+
+/* ---------- IV. pull quote (single testimonial, oversized) ---------- */
+#quote{background:var(--paper-deep);text-align:center;}
+.quote-mark{font-family:var(--f-display);font-size:4rem;color:var(--honey-deep);line-height:1;}
+.quote-text{font-family:var(--f-display);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.5;max-width:760px;margin:0 auto;color:var(--ink);}
+.quote-attr{margin-top:20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;}
+
+/* ---------- V. visit + order combined strip ---------- */
+#visit-order{background:var(--paper);}
+.vo-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.vo-lines{display:flex;flex-direction:column;gap:16px;}
+.vo-line{display:flex;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;}
+.vo-line .k{width:90px;flex-shrink:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;}
+.vo-line .v{font-size:.95rem;color:var(--ink);}
+.vo-order p{font-size:.95rem;color:var(--ink-soft);line-height:1.8;max-width:420px;}
+.vo-order .btn-row{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;}
+
+footer{
+padding:28px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;
+}
+
+@media(max-width:860px){
+nav ul{display:none;}
+.hero-grid{grid-template-columns:1fr;gap:30px;}
+.hero-side{border-left:none;border-top:2px solid var(--ink);padding-left:0;padding-top:20px;}
+.board-grid{grid-template-columns:1fr;}
+.strip-row{grid-template-columns:1fr;}
+.vo-grid{grid-template-columns:1fr;gap:36px;}
+.sun{width:340px;height:340px;top:-140px;right:-120px;}
+}
+@media(prefers-reduced-motion:reduce){
+.reveal{opacity:1;transform:none;transition:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="template-badge">
+<b>Base Template</b>
+Bracketed text like [Place Name] marks what changes per client. Structure stays as-is.
+<button onclick="this.parentElement.remove()">Dismiss</button>
+</div>
+
+<header>
+<a href="#hero" class="wordmark">[Place Name]</a>
+<nav>
+<ul>
+<li><a href="#board">[Today's Board]</a></li>
+<li><a href="#visit-order">Visit &amp; Order</a></li>
+</ul>
+</nav>
+<span class="nav-date">[City] · Since [Year]</span>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+<div class="sun"></div>
+<div class="hero-grid">
+<div>
+<p class="hero-kicker reveal">[Neighborhood Institution]</p>
+<h1 class="hero-title reveal">[Say What<br>It Is,<br>Plainly]</h1>
+</div>
+<div class="hero-side reveal">
+<p>[One sentence on what's baked, brewed, or made daily on-site — and why it's worth a special trip rather than the closest option.]</p>
+<a href="#visit-order" class="btn solid">Order via [App Name]</a>
+</div>
+</div>
+</section>
+
+<!-- I. STATEMENT -->
+<section id="statement" class="sec">
+<div class="sec-wide">
+<p class="kicker reveal">[The Short Version]</p>
+<p class="statement-col reveal" style="margin-top:20px;">[A drop-cap opening paragraph, in the owner's voice — where the recipe came from, what's non-negotiable about how it's made, why the hours are what they are. Two or three sentences, specific over sentimental.]</p>
+</div>
+</section>
+
+<!-- II. TODAY'S BOARD -->
+<section id="board" class="sec">
+<div class="sec-wide">
+<p class="kicker reveal">[Today's Board]</p>
+<h2 class="sec-title reveal">[What's Fresh<br>Right Now]</h2>
+<div class="board-grid">
+<div class="board-item reveal"><div class="name">[Item Name]<small>[One-line detail — not a paragraph]</small></div><div class="price">[$00]</div></div>
+<div class="board-item reveal"><div class="name">[Item Name]<small>[One-line detail]</small></div><div class="price">[$00]</div></div>
+<div class="board-item reveal"><div class="name">[Item Name]<small>[One-line detail]</small></div><div class="price">[$00]</div></div>
+<div class="board-item reveal"><div class="name">[Item Name]<small>[One-line detail]</small></div><div class="price">[$00]</div></div>
+<div class="board-item reveal"><div class="name">[Item Name]<small>[One-line detail]</small></div><div class="price">[$00]</div></div>
+<div class="board-item reveal"><div class="name">[Item Name]<small>[One-line detail]</small></div><div class="price">[$00]</div></div>
+</div>
+</div>
+</section>
+
+<!-- III. STRIP -->
+<section id="strip" class="sec">
+<div class="strip-row">
+<div class="strip-cell reveal"><span>[The Counter]</span></div>
+<div class="strip-cell reveal"><span>[The Kitchen]</span></div>
+<div class="strip-cell reveal"><span>[The Regulars]</span></div>
+</div>
+</section>
+
+<!-- IV. PULL QUOTE -->
+<section id="quote" class="sec">
+<div class="sec-narrow reveal">
+<div class="quote-mark">"</div>
+<p class="quote-text">[A specific, believable line from a regular — what they order, why they keep coming back. Not "amazing food," an actual detail.]</p>
+<p class="quote-attr">[Customer Name] · [How Long They've Been Coming]</p>
+</div>
+</section>
+
+<!-- V. VISIT + ORDER -->
+<section id="visit-order" class="sec" style="border-bottom:none;">
+<div class="sec-wide vo-grid">
+<div>
+<p class="kicker reveal">Visit</p>
+<h2 class="sec-title reveal" style="font-size:clamp(1.5rem,2.4vw,2rem);">[Find Us]</h2>
+<div class="vo-lines reveal" style="margin-top:26px;">
+<div class="vo-line"><span class="k">Address</span><span class="v">[Street, City]</span></div>
+<div class="vo-line"><span class="k">Hours</span><span class="v">[Days, Times]</span></div>
+<div class="vo-line"><span class="k">Phone</span><span class="v">[+00 000 000 0000]</span></div>
+</div>
+</div>
+<div class="vo-order reveal">
+<p class="kicker">Order</p>
+<h2 class="sec-title" style="font-size:clamp(1.5rem,2.4vw,2rem);">[Skip the Line]</h2>
+<p style="margin-top:14px;">[Ordering happens through whatever the business already uses — a delivery app, WhatsApp, or a phone call. No payment integration to maintain here.]</p>
+<div class="btn-row">
+<a href="#" class="btn solid">Order via [App Name]</a>
+<a href="#" class="btn ghost">Message on WhatsApp</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<span>© [Year] · [Place Name]</span>
+<span>Base template — [replace before delivery]</span>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries)=>{
+entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click', function(e){
+const t = document.querySelector(this.getAttribute('href'));
+if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+});
+});
+</script>
+</body>
+</html>
